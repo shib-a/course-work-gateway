@@ -13,6 +13,7 @@ import org.springframework.data.redis.connection.jedis.JedisConnectionFactory;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.serializer.Jackson2JsonRedisSerializer;
 import org.springframework.data.redis.serializer.StringRedisSerializer;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
 import java.util.HashMap;
 import java.util.List;
@@ -22,8 +23,8 @@ import java.util.Map;
 public class RedisConfig {
 
     @Bean
-    public RedisTemplate<String, Map<String, List<Roles>>> urlInfoRedisTemplate(RedisConnectionFactory factory) {
-        RedisTemplate<String, Map<String, List<Roles>>> template = new RedisTemplate<>();
+    public RedisTemplate<String, Map<String, List<String>>> urlInfoRedisTemplate(RedisConnectionFactory factory) {
+        RedisTemplate<String, Map<String, List<String>>> template = new RedisTemplate<>();
         template.setConnectionFactory(factory);
         template.setKeySerializer(new StringRedisSerializer());
 
