@@ -9,12 +9,12 @@ import java.util.Set;
 
 public enum Roles {
 
-    USER,
-    ADMIN,
-    NONE;
+    ROLE_USER,
+    ROLE_ADMIN,
+    ROLE_ANONYMOUS;
 
     public String getAuthority() {
-        return "ROLE_" + this.name();
+        return this.name();
     }
     public static List<Roles> getRoles(){
         return EnumSet.allOf(Roles.class).stream().toList();

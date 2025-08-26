@@ -1,5 +1,6 @@
 package net.apigateway;
 
+import io.jsonwebtoken.JwtException;
 import net.apigateway.exceptions.TooManyRequestsException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,6 +18,14 @@ public class ApiGateExceptionHandler {
         responseBody.put("error", exception.getMessage());
         return ResponseEntity
                 .status(HttpStatus.TOO_MANY_REQUESTS)
+                .body(responseBody);
+    }
+    @ExceptionHandler(JwtException.class)
+    public ResponseEntity<Map<String, String>> handleJwtException(JwtException exception){
+        Map<String, String> responseBody = new HashMap<>();
+        responseBody.put("error", exception.getMessage());
+        return ResponseEntity
+                .status(HttpStatus.FORBIDDEN)
                 .body(responseBody);
     }
 }
