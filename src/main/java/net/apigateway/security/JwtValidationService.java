@@ -24,7 +24,6 @@ public class JwtValidationService {
     @Value("${token.signing.key}")
     private String jwtSigningKey;
     private final String claimsRoleKey = "roles";
-    private final String roleTemplate = "ROLE_%s";
     public SecretKey getSigningKey(){
         return Keys
                 .hmacShaKeyFor(
